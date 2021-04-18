@@ -1,3 +1,8 @@
+This section shows how you can use the various flavours of URP SDK in client Applications.
+1. URP SDK in Service Mode
+2. URP SDK in ASP.NET Core Web Apps (`Microsoft.Extensions.Caching.Distributed`)
+3. URP SDK in Local Mode
+
 ## Connecting to Cluster
 The URP SDK exposes the class UnifiedConnectionMultiplexer which implements IConnectionMultiplexer class from StackExchange.Redis library. This class can be used to connect to the Redis Cluster. In the most general scenario 4 parameters are needed to connect to the cluster
 1.	Cluster ID – This is the ID of the cluster to which the application has been registered.
