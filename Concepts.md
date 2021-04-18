@@ -10,7 +10,7 @@ Server Mode is the favoured and the recommended approach that you should use. Ho
 In this mode, the client applications only need to maintain the Cluster Name, App Name and the App Secret. Other details like Connection String, Key Prefix will be sent by the Web Server.
 
 ### Local Mode
-We recommend Local Mode when you don't want to maintain a Web Server. All the required configurations need to be provided when configuring the SDK for usage. Configurations like Connection String and Key Prefix must be maintained by the client applications. So if 2 client applications must share a cluster, then they will need to maintain the Connection String to the Redis Cache and the individual Key Prefixes for maintaining key isolation.
+We recommend Local Mode when you don't want to maintain a Web Server. All the required configurations need to be provided when configuring the SDK for usage. The client applications must support configurations like Connection String and Key Prefix. So if two client applications must share a cluster, they will need to preserve the Connection String to the Redis Cache and the individual Key Prefixes to maintain Key isolation.
 
 ## Cluster Hierarchy
 The concept of Cluster refers to a virtual group of Azure Cache for Redis, which may be spread across multiple regions for disaster recovery and reducing regional latency. Generally, a central team at the organization level manages the Cluster.
