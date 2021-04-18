@@ -1,0 +1,1 @@
+ASP.NET Core provides a `IDistributedCache` interface for ASP.NET Core apps to use a Distributed cache. 
