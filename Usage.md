@@ -17,3 +17,13 @@ await _database.StringSetAsync(keyName, value);
 var value = await _database.StringGetAsync(keyName);
 ```
 To see a full list of operations available in StackExchage.Redis library please check the official documentation of [StackExchage.Redis](https://stackexchange.github.io/StackExchange.Redis/).
+
+## Other Connection Multiplexer level operations
+Apart from the operations available in IConnectionMultiplexer there are a few extra operations which are also available in UnifiedConnectionMultiplexer class which can be used by the client applications. For using these extra methods, client applications must use the IUnifiedConnectionMultiplexer interface. UnifiedConnectionMultiplexer class implements both IConnectionMultiplexer and IUnifiedConnectionMultiplexer interface. Here are the list of operations:
+1.	`Task<List<RedisKey>> GetKeysAsync(string pattern = "")` - Gets all the keys from the Redis cluster (includes all caches in a cluster). Applications can also search for keys with the given pattern.
+2.	`List<RedisKey> GetKeys(string pattern = "")` - Synchronous version of the above
+3.	`Task FlushAsync(string pattern = "", CommandFlags flags = CommandFlags.None)` - Can be used to delete all keys from the Primary Redis Cache in the cluster. A pattern can be provided for deleting keys with the given pattern. Here primary Redis cache indicates the cache which is geographically closest to the client application.
+4.	`void Flush(string pattern = "", CommandFlags flags = CommandFlags.None)` - Synchronous version of the above
+5.	`Task FlushSecondaryAsync(string pattern = "", CommandFlags flags = CommandFlags.None)` - Used for clearing all keys from the Secondary Redis caches in the cluster. Pattern search can be used.
+6.	`void FlushSecondary(string pattern = "", CommandFlags flags = CommandFlags.None)` - Synchronous version of the above.
+
