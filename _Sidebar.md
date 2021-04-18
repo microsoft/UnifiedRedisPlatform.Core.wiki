@@ -1,4 +1,4 @@
- - [What is Unified Redis Platform (URP)?] (https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/What-is-Unified-Redis-Platform-(URP)%3F)
+ - [What is Unified Redis Platform (URP)?](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/What-is-Unified-Redis-Platform-(URP)%3F)
  - [Concepts](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/Architecture-and-Concepts)
    - Key Isolation
    - Cluster Hierarchy
