@@ -1,4 +1,4 @@
-ASP.NET Core provides a `IDistributedCache` interface for ASP.NET Core apps to use a Distributed cache. URP has its own implementation of `IDistributedCache` which can used in an ASP.NET Core Web Application. The Distributed URP implementation allows the distributed cache to use a URP Redis Cache cluster as its backend store. See ASP.NET Core's [official documentation to read more](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/distributed?view=aspnetcore-5.0) about `IDistributedCache`.
+ASP.NET Core provides an `IDistributedCache` interface for ASP.NET Core apps to use a Distributed cache. URP has its implementation of `IDistributedCache`, which can be used in an ASP.NET Core Web Application. The Distributed URP implementation allows the distributed Cache to use a URP Redis Cache cluster as its backend store. See ASP.NET Core's [official documentation to read more](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/distributed?view=aspnetcore-5.0) about `IDistributedCache`.
 
 ## Installation
 Install the package [DistributedCache.Extensions.UnifiedRedisPlatform](https://www.nuget.org/packages/DistributedCache.Extensions.UnifiedRedisPlatform/) from the global [NuGet feed](https://www.nuget.org/packages/DistributedCache.Extensions.UnifiedRedisPlatform/)
@@ -23,9 +23,9 @@ services.AddUnifiedRedisPlatform(options =>
 4. PreferredLocation: The location parameter is required to get the Redis Cache located closest to the Client Application. The Location of the client application can either be specified when connecting to the Cluster. If left blank, then the Location is auto-detected.
 
 ## Usage
-All the methods provided by `IDistributedCache` is implemented by the URP Distributed Cache. [See here](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/distributed?view=aspnetcore-5.0#idistributedcache-interface) to get the full list of methods exposed by `IDistributedCache`.
+The URP Distributed Cache implements all the methods provided by `IDistributedCache`. [See here](https://docs.microsoft.com/en-us/aspnet/core/performance/caching/distributed?view=aspnetcore-5.0#idistributedcache-interface) to get the complete list of methods exposed by `IDistributedCache`.
 
-After you have completed the registration `IDistributedCache` can be injected in any of services.
+After you have completed the registration, `IDistributedCache` can be injected into any of the services.
 ```c#
     [ApiController]
     [Route("api/cache")]
@@ -66,5 +66,5 @@ After you have completed the registration `IDistributedCache` can be injected in
 ```
 
 ### Additional Methods
-The above registration will also register the interface `IDistributedUnifiedRedisCache`. Using this interface you can utilize the additional methods of URP. As of today the following methods are available:
+The above registration will also register the interface `IDistributedUnifiedRedisCache`. Using this interface, you can utilize the additional methods of URP. As of today, the following methods are available:
 1. `Task<IEnumerable<RedisKey>> GetKeys(string pattern = "")` - Used to get all keys from URP matching the given pattern. The pattern accepts wildcard character '*'.
