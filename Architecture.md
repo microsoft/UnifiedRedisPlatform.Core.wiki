@@ -19,11 +19,19 @@ The service is also responsible for connecting to the Cluster caches, collating 
 
 **3. Azure Redis Cluster**
 
-Group of Azure Cache for Redis to cache the data. The size and number of the Caches in the Cluster is decided based on your organization's usage and required throughput. For high-usage systems, you may keep high tiers Azure Caches for Redis in the Cluster. In case Business Continuity and Disaster Recovery is needed, you can kee the Redis Caches at multiple locations.
+Group of Azure Cache for Redis to cache the data. The size and number of the Caches in the Cluster is decided based on your organization's usage and required throughput. For high-usage systems, you may keep high tiers Azure Caches for Redis in the Cluster. In case Business Continuity and Disaster Recovery is needed, you can keep the Redis Caches at multiple locations.
 
-**4. Management Consol**e
+**4. Management Console**
 
 Connecting to the Redis console for administering the keys can be challenging and risk-prone. We recommend avoiding connecting to the Redis Console unless there is an emergency. If you don't take proper precautions in utilizing the key prefixes, you might disturb application boundaries.
 As an alternative, we are providing a Management Console which you can use for safely connecting to the Redis Cluster. The Management Console takes care of ensuring that administration operations do not cross Application boundaries.
 
 The management console is a Console App built on .NET 5. Your team administrator or operations team can use it to manage the cached keys from the backend.
+
+**5. Configuration Store**
+
+The Configuration Store is a storage account for storing the configuration details of each onboarded Cluster and Application. Cluster Configuration contains the Connection Strings to the Redis Caches and the Application under the Cluster. Application configuration contains the details of each onboarded Application including Key Prefix, Support Contact, Connection metadata like Timeouts, Retry Protocol and Geo-Replication settings.
+
+**6. Secrets**
+
+The web server must securely store the Application Keys used for authenticating the SDK calls. In the current architecture, Azure Key Vault used for storing the Keys.
