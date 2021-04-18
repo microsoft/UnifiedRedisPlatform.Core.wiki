@@ -4,4 +4,5 @@
    * [Local and Server mode](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/Concepts#local-and-server-options)
    * [Cluster Hierarchy](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/Concepts#cluster-hierarchy)
    * [Geo-Replication](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/Concepts#cluster-hierarchy)
+* [Architecture](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/Architecture)
 * [Usage](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/Usage)
