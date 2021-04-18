@@ -1,23 +1,29 @@
+This diagram represents a high-level system view of URP in Server Mode.
+
 ![URP System Design](https://github.com/microsoft/UnifiedRedisPlatform.Core/blob/main/docs/System%20Design.jpg)
 
 ## Components
-1. URP SDK
+**1. URP SDK**
 
-It’s an SDK that needs to be installed on the Client’s Application. The SDK is based on .NET Standard 2.0 so is complaint on most of the frameworks. For details about .NET Standard compatibility check this link - https://docs.microsoft.com/en-us/dotnet/standard/net-standard.
-The SDK wraps all methods of StackExchange.Redis, hence all operations that teams could perform using StackExchange.Redis can be performed using the URP SDK.
-When application is booted, the SDK calls the URP Service and passes the application ID, Cluster ID, and the secret App Key. In return the service sends the connection details of the Redis Caches that the SDK needs to connect for Read and Write operations. The SDK is then responsible for carrying out all the operations on the Redis database. 
-In addition to the general operations, the SDK is also responsible for Automatic reties, sending usage and performance telemetry and throwing exceptions when time limit is exceeded. The configuration value for all these extra operations can be configured by the Client Application. SDK is also responsible for maintaining Geo-Replication.
+Client Applications need to install this SDK. The SDK is built on .NET Standard 2.0, hence complaint on most of the frameworks. For details about .NET Standard compatibility, check this [link](https://docs.microsoft.com/en-us/dotnet/standard/net-standard).
+The SDK wraps all the methods of `StackExchange.Redis`, hence you can perform all operations of `StackExchange.Redis` using the SDK. See a complete list of procedures of `StackExchange.Redis` [here](https://stackexchange.github.io/StackExchange.Redis/).
 
-2. URP Service
+When you bootstrap the Application, the SDK calls the URP Service and passes the Application ID, Cluster ID, and the secret App Key. The server responds with the Connection Details of the Redis Caches, Key Prefix and other details like Timeouts and Retry Protocol. The SDK is then responsible for carrying out all the operations on the Redis database. 
 
-This is an API which maintains the list of all registered applications and connection details (Redis cache connection string) for the clusters. Calls made from URP SDK are authenticated against the App ID, Cluster ID, and the App Secret key. Based on geo-replication settings the Service either returns the lowest latency Redis Cache details or all the cache details in the Cluster.
-The service is also responsible for connecting to the caches in the Cluster and collate the telemetry reports and send them to Application Insights.
-The services are hosted behind an Azure Front Door which is responsible for load balancing and detecting the geographical location of the calls made from the client. This location is used for detecting the geographically closest Redis Cache in the Cluster.
+In addition to the general operations, the SDK is also responsible for Automatic reties, sending usage and performance telemetry and throwing time limit exceptions. The Client Application can configure the configuration value for all these different operations. SDK is also responsible for maintaining Geo-Replication.
 
-3. Azure Redis Cluster
+**2. URP Server**
 
-This is a group of Azure Cache for Redis where the actual cached data is stored
+The URP Server is responsible for maintaining all registered applications and connection details (Redis cache connection string) for the clusters. Authentication is done using the Cluster ID, Application ID, and Application Key sent by the Client SDK. Based on geo-replication settings, the server either returns the lowest latency Redis Cache details or all the cache details in the Cluster.
+The service is also responsible for connecting to the Cluster caches, collating the telemetry reports, and sending them to Application Insights.  Azure Front door performs Load Balancing and is also responsible for detecting the Location of the Client Application. This Location is used for detecting the geographically closest Redis Cache in the Cluster.
 
-4. Management Console
+**3. Azure Redis Cluster**
 
-Currently the management console is a Console App built on .NET Core which can be used by operations/administrator from each team to manage the cached keys from backend.
+Group of Azure Cache for Redis to cache the data. The size and number of the Caches in the Cluster is decided based on your organization's usage and required throughput. For high-usage systems, you may keep high tiers Azure Caches for Redis in the Cluster. In case Business Continuity and Disaster Recovery is needed, you can kee the Redis Caches at multiple locations.
+
+**4. Management Consol**e
+
+Connecting to the Redis console for administering the keys can be challenging and risk-prone. We recommend avoiding connecting to the Redis Console unless there is an emergency. If you don't take proper precautions in utilizing the key prefixes, you might disturb application boundaries.
+As an alternative, we are providing a Management Console which you can use for safely connecting to the Redis Cluster. The Management Console takes care of ensuring that administration operations do not cross Application boundaries.
+
+The management console is a Console App built on .NET 5. Your team administrator or operations team can use it to manage the cached keys from the backend.
