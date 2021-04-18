@@ -6,4 +6,4 @@
    * [Geo-Replication](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/Concepts#cluster-hierarchy)
 * [Architecture](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/Architecture)
 * [Usage](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/Usage)
-   * [Server Model](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/URP-SDK-in-Server-Mode)
+   * [Server Mode](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/URP-SDK-in-Server-Mode)
