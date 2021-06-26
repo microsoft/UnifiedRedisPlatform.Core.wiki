@@ -8,3 +8,4 @@
 * [Usage](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/Usage)
    * [URP SDK - Server Mode](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/URP-SDK-in-Server-Mode)
    * [Distributed Cache - ASP.NET Core](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/Distributed-URP-cache-in-ASP.NET-Core)
+* [Management Console](https://github.com/microsoft/UnifiedRedisPlatform.Core/wiki/Management-Console)
